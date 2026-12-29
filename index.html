@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e8">
 <title>Sri Krishna Kalyan Bandaru | Data &amp; Automation Analyst</title>
-<meta name="description" content="Data and automation analyst in Adelaide. Python, SQL and Power BI workflows that take repetitive data work off people's plates. Open to work.">
+<meta name="description" content="Sri Krishna Kalyan Bandaru, data and automation analyst in Adelaide. I trace recurring data problems to the source, then build Python, SQL and Power BI fixes that run by themselves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://srikrishnakalyan.github.io/">
 <meta property="og:title" content="Sri Krishna Kalyan Bandaru | Data &amp; Automation Analyst">
-<meta property="og:description" content="Data work that runs by itself. Python · SQL · Power BI · Adelaide.">
+<meta property="og:description" content="Stop catching the drips. Fix the pipe. Data and automation analyst, Adelaide.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230047FF'/><text x='16' y='22' font-family='serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,8 +72,6 @@ nav.scrolled{background:rgba(245,241,232,0.96);backdrop-filter:blur(14px);-webki
   position:relative;overflow:hidden;
 }
 .hero::before{content:'';position:absolute;top:-30%;right:-5%;width:800px;height:800px;background:radial-gradient(circle,rgba(0,71,255,0.06) 0%,transparent 65%);pointer-events:none}
-.hero-left{position:relative;z-index:2}
-.open-badge{display:inline-flex;align-items:center;gap:8px;font-size:clamp(10px,1.8vw,12px);font-weight:600;color:#16a34a;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.25);border-radius:20px;padding:5px 14px;margin-bottom:clamp(1.5rem,3vh,2.5rem);letter-spacing:0.03em}
 .pulse-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;flex-shrink:0;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
 .hero-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.4rem,7.5vw,7rem);font-weight:800;line-height:0.98;color:var(--ink);letter-spacing:-0.04em;margin-bottom:clamp(1rem,2.5vh,1.75rem)}
@@ -85,25 +83,58 @@ nav.scrolled{background:rgba(245,241,232,0.96);backdrop-filter:blur(14px);-webki
 .btn-glow:hover{box-shadow:0 0 44px var(--blue-glow);transform:translateY(-1px)}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
-.hero-right{position:absolute;top:0;right:0;bottom:0;width:clamp(200px,48%,55%);z-index:0;pointer-events:none;overflow:hidden}
-.hero-photo-wrap{position:absolute;inset:0}
-.hero-photo{
-  width:100%;height:100%;
-  object-fit:cover;object-position:center 8%;
-  display:block;
-  opacity:0.70;
-  filter:grayscale(15%);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, black 20%, black 100%);
-  mask-image:linear-gradient(to right, transparent 0%, black 20%, black 100%);
+
+/* HERO v2: story-led, small portrait */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;width:100%;position:relative;z-index:2}
+.hero-copy{min-width:0}
+.hero-id{display:flex;align-items:center;gap:14px;margin-bottom:clamp(1.5rem,3.5vh,2.5rem)}
+.hero-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--card);box-shadow:0 0 0 1px var(--border),0 6px 18px rgba(12,11,9,0.12);flex-shrink:0;background:var(--card)}
+.hero-id-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-0.01em;line-height:1.3}
+.hero-id-role{font-size:13px;color:var(--ink-3);display:flex;align-items:center;column-gap:12px;row-gap:2px;flex-wrap:wrap;line-height:1.45;margin-top:2px}
+.hero-id-avail{display:inline-flex;align-items:center;gap:6px;color:#16a34a;font-weight:600}
+.hero-id-avail .pulse-dot{width:7px;height:7px}
+.hero-copy .hero-tagline{margin-bottom:clamp(0.75rem,1.8vh,1.1rem)}
+.hero-meta{font-size:12.5px;color:var(--ink-3);margin-bottom:clamp(1.5rem,3.5vh,2.25rem);letter-spacing:0.01em;line-height:1.6}
+@media(max-width:900px){
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-copy{display:contents}
+  .hero-id{order:1}
+  .hero-copy .hero-name{order:2}
+  .hero-art{order:3;margin:0 0 clamp(1.25rem,3vh,2rem)}
+  .hero-copy .hero-tagline{order:4}
+  .hero-meta{order:5}
+  .hero-actions{order:6}
 }
-.hero-photo-ph{
-  position:absolute;inset:0;
-  display:none;align-items:center;justify-content:center;
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(3rem,8vw,5rem);
-  font-weight:800;color:rgba(0,71,255,0.12);
-  background:linear-gradient(135deg,#e8f0ff,#f5f1e8);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, black 20%, black 100%);
-  mask-image:linear-gradient(to right, transparent 0%, black 20%, black 100%);
+.hero-a .hero-name{font-size:clamp(2.6rem,5.6vw,5.5rem);line-height:0.98}
+.hero-art{min-width:0}
+.pipe-scene{width:100%;height:auto;max-width:600px;display:block;margin-left:auto;overflow:visible}
+.ps-drip{transform-box:fill-box;opacity:0;animation:psDrip .8s cubic-bezier(.45,0,.9,.6) 2 both}
+.ps-drip.d2{animation-delay:.27s}
+.ps-drip.d3{animation-delay:.54s}
+@keyframes psDrip{0%{opacity:0;transform:translateY(0)}12%{opacity:1}88%{opacity:1;transform:translateY(226px)}100%{opacity:0;transform:translateY(234px)}}
+.ps-bucket-water{opacity:0;animation:psFade 1.6s ease .4s both}
+@keyframes psFade{to{opacity:1}}
+.ps-clamp{transform-box:fill-box;animation:psClamp .55s cubic-bezier(.3,1.5,.55,1) 1.85s both}
+@keyframes psClamp{0%{opacity:0;transform:translateY(-110px)}60%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+.ps-wrench{opacity:0;animation:psFade .5s ease 2.1s both}
+.ps-needle{transform-box:view-box;transform-origin:360px 92px;transform:rotate(-62deg);animation:psNeedle .9s cubic-bezier(.3,1.4,.5,1) 2.35s both}
+@keyframes psNeedle{from{transform:rotate(-62deg)}to{transform:rotate(52deg)}}
+.ps-stream{opacity:0;animation:psFlow .55s linear infinite,psFade .3s ease 2.45s both}
+@keyframes psFlow{to{stroke-dashoffset:-26}}
+.ps-db-fill{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0.04);animation:psFill 2s ease-out 2.6s both}
+@keyframes psFill{from{transform:scaleY(0.04)}to{transform:scaleY(1)}}
+.ps-check{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:psPop .45s cubic-bezier(.3,1.6,.5,1) 4.4s both}
+@keyframes psPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .ps-drip{animation:none;opacity:0}
+  .ps-bucket-water,.ps-wrench,.ps-check{animation:none;opacity:1}
+  .ps-clamp{transform-box:fill-box;animation:none}
+  .ps-needle{animation:none;transform:rotate(52deg)}
+  .ps-stream{animation:none;opacity:1}
+  .ps-db-fill{animation:none;transform:none}
+}
+@media(max-width:900px){
+  .pipe-scene{max-width:440px;margin:0 auto}
 }
 
 /* STATS — dynamic auto-fit */
@@ -250,11 +281,6 @@ footer{padding:clamp(1.25rem,2.5vh,1.75rem) var(--pad);background:var(--card);bo
 /* Portrait / narrow screens */
 @media(max-width:900px){
   .hero{min-height:auto}
-  .hero-right{opacity:0.25;width:100%}
-  .hero-photo{
-    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-    mask-image:linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
-  }
 }
 /* Hamburger threshold */
 @media(max-width:860px){
@@ -320,24 +346,112 @@ footer{padding:clamp(1.25rem,2.5vh,1.75rem) var(--pad);background:var(--card);bo
   <a href="SriKrishnaKalyan_Resume.pdf" download>Download CV</a>
 </div>
 
-<section class="hero" id="top">
-  <div class="hero-left">
-    <div class="open-badge fade-in"><span class="pulse-dot"></span>Available · Adelaide, AU</div>
-    <h1 class="hero-name fade-up">Data work<br>that runs<br><em>by itself.</em></h1>
-    <p class="hero-tagline fade-up">I automate the repetitive parts of data work in Python, SQL and Power BI, so people spend their time on decisions instead of copying and pasting. Every output gets checked against the source.<br>Python · SQL · Power BI · Master of AI &amp; ML, University of Adelaide · Full working rights (Subclass 485).</p>
-    <div class="hero-actions fade-up">
-      <a class="btn btn-glow" href="SriKrishnaKalyan_Resume.pdf" download>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CV
-      </a>
-      <a class="btn btn-ghost" href="#work">View work →</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+<section class="hero hero-a" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-id fade-in">
+        <img class="hero-avatar" src="images/avatar.jpg" alt="Sri Krishna Kalyan Bandaru" width="56" height="56">
+        <div>
+          <div class="hero-id-name">Sri Krishna Kalyan Bandaru</div>
+          <div class="hero-id-role"><span>Data &amp; Automation Analyst · Adelaide</span><span class="hero-id-avail"><span class="pulse-dot"></span>Available now</span></div>
+        </div>
+      </div>
+      <h1 class="hero-name fade-up">Stop catching<br>the drips.<br><em>Fix the pipe.</em></h1>
+      <p class="hero-tagline fade-up">The report rebuilt by hand every week. The error cleared again every shift. The number nobody can explain. I trace leaks like these to the source, then build the fix that runs by itself, in Python, SQL and Power BI.</p>
+      <p class="hero-meta fade-up">Master of AI &amp; ML, University of Adelaide · Full working rights (Subclass 485)</p>
+      <div class="hero-actions fade-up">
+        <a class="btn btn-glow" href="SriKrishnaKalyan_Resume.pdf" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <a class="btn btn-ghost" href="#work">See the fixes →</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
     </div>
-  </div>
-  <div class="hero-right">
-    <div class="hero-photo-wrap fade-in">
-      <img class="hero-photo" id="heroPhoto" src="images/profile.jpg" alt="Sri Krishna Kalyan Bandaru">
-      <div class="hero-photo-ph" id="heroPh"><span>SK</span></div>
+    <div class="hero-art fade-in">
+      <svg class="pipe-scene ps-anim" viewBox="0 0 600 520" role="img" aria-labelledby="psTitle">
+        <title id="psTitle">A leaking pipe drips into a bucket until a blue clamp fixes it; the pressure gauge swings to green and data flows steadily into a database.</title>
+        <defs>
+          <linearGradient id="psFadeGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="0.13" stop-color="#fff" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="psFadeL" maskUnits="userSpaceOnUse" x="-40" y="0" width="680" height="520">
+            <rect x="0" y="0" width="600" height="520" fill="url(#psFadeGrad)"/>
+          </mask>
+          <clipPath id="psDbClip"><path d="M414 384 V456 A60 12 0 0 0 534 456 V384 A60 12 0 0 0 414 384 Z"/></clipPath>
+        </defs>
+        <!-- floor and shadows -->
+        <line x1="8" y1="470" x2="592" y2="470" stroke="#ddd8cc" stroke-width="2"/>
+        <ellipse cx="225" cy="473" rx="58" ry="5" fill="#0c0b09" opacity=".07"/>
+        <ellipse cx="474" cy="473" rx="72" ry="6" fill="#0c0b09" opacity=".07"/>
+        <!-- mop, leaning: the old way -->
+        <g>
+          <line x1="99" y1="454" x2="146" y2="262" stroke="#b9b1a3" stroke-width="7" stroke-linecap="round"/>
+          <rect x="74" y="451" width="50" height="17" rx="6" fill="#e6dfd0" stroke="#a39c8f" stroke-width="2.5"/>
+          <path d="M84 457 v8 M93 457 v8 M102 457 v8 M111 457 v8" stroke="#a39c8f" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- pipe -->
+        <g class="ps-pipe-in" mask="url(#psFadeL)">
+          <path d="M-30 150 H420 Q474 150 474 204 V262" fill="none" stroke="#2a2824" stroke-width="36"/>
+          <path d="M-30 139 H420 Q463 139 463 190 V258" fill="none" stroke="#5b5750" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <rect x="104" y="126" width="14" height="48" rx="3" fill="#151412"/>
+        </g>
+        <rect x="324" y="126" width="14" height="48" rx="3" fill="#151412"/>
+        <rect x="450" y="232" width="48" height="12" rx="3" fill="#151412"/>
+        <!-- tap handle -->
+        <rect x="492" y="208" width="14" height="8" rx="2" fill="#151412"/>
+        <circle cx="516" cy="212" r="11" fill="none" stroke="#151412" stroke-width="4"/>
+        <path d="M516 201 v22 M505 212 h22" stroke="#151412" stroke-width="3"/>
+        <!-- faucet -->
+        <rect x="448" y="258" width="52" height="12" rx="3" fill="#151412"/>
+        <path d="M462 270 H486 V290 Q486 300 476 300 H472 Q462 300 462 290 Z" fill="#2a2824"/>
+        <!-- pressure gauge -->
+        <rect x="356" y="108" width="8" height="26" fill="#151412"/>
+        <circle cx="360" cy="92" r="25" fill="#fdfcf8" stroke="#0c0b09" stroke-width="3"/>
+        <path d="M343.3 89.1 A17 17 0 0 1 350.3 78.1" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M368.5 77.3 A17 17 0 0 1 376.7 89.1" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round"/>
+        <line class="ps-needle" x1="360" y1="92" x2="360" y2="73" stroke="#0c0b09" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="360" cy="92" r="3.8" fill="#0c0b09"/>
+        <!-- crack, under the clamp -->
+        <path d="M216 161 l5 6 l4 -6 l5 7 l4 -5" fill="none" stroke="#8c877d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- drips: data leaking out -->
+        <rect class="ps-drip d1" x="220" y="172" width="10" height="10" rx="2.5" fill="#0047FF"/>
+        <rect class="ps-drip d2" x="220" y="172" width="10" height="10" rx="2.5" fill="#0047FF"/>
+        <rect class="ps-drip d3" x="220" y="172" width="10" height="10" rx="2.5" fill="#0047FF"/>
+        <!-- bucket -->
+        <path d="M183 404 Q225 350 267 404" fill="none" stroke="#a39c8f" stroke-width="3"/>
+        <path d="M180 404 L270 404 L260 468 L190 468 Z" fill="#e6dfd0" stroke="#a39c8f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M186 428 H264" stroke="#a39c8f" stroke-width="2" opacity=".6"/>
+        <ellipse cx="225" cy="404" rx="45" ry="7.5" fill="#d4ccbb" stroke="#a39c8f" stroke-width="3"/>
+        <ellipse class="ps-bucket-water" cx="225" cy="405" rx="37" ry="4.5" fill="#6f8fff"/>
+        <!-- the fix: clamp -->
+        <g class="ps-clamp">
+          <rect x="202" y="124" width="46" height="52" rx="8" fill="#0047FF"/>
+          <line x1="214" y1="129" x2="214" y2="171" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <line x1="236" y1="129" x2="236" y2="171" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="214" cy="119" r="5.5" fill="#0033b8"/>
+          <circle cx="236" cy="119" r="5.5" fill="#0033b8"/>
+        </g>
+        <!-- wrench, put down -->
+        <g class="ps-wrench">
+          <rect x="296" y="457" width="80" height="10" rx="5" fill="#57534c"/>
+          <circle cx="384" cy="460" r="12" fill="#57534c"/>
+          <rect x="386" y="455" width="12" height="9" fill="#f5f1e8"/>
+        </g>
+        <!-- steady flow -->
+        <line class="ps-stream" x1="474" y1="306" x2="474" y2="384" stroke="#0047FF" stroke-width="9" stroke-linecap="round" stroke-dasharray="7 6"/>
+        <!-- database filling -->
+        <path d="M414 384 V456 A60 12 0 0 0 534 456 V384" fill="#fdfcf8" stroke="#0047FF" stroke-width="3"/>
+        <g clip-path="url(#psDbClip)"><rect class="ps-db-fill" x="408" y="392" width="132" height="82" fill="#0047FF" opacity=".16"/></g>
+        <path d="M414 412 A60 12 0 0 0 534 412" fill="none" stroke="#0047FF" stroke-width="2" opacity=".35"/>
+        <path d="M414 436 A60 12 0 0 0 534 436" fill="none" stroke="#0047FF" stroke-width="2" opacity=".35"/>
+        <ellipse cx="474" cy="384" rx="60" ry="12" fill="#e8eeff" stroke="#0047FF" stroke-width="3"/>
+        <g class="ps-check">
+          <circle cx="530" cy="372" r="15" fill="#16a34a"/>
+          <path d="M523 372 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
@@ -882,20 +996,6 @@ class Carousel {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   HERO PHOTO — external file, graceful fallback
-═══════════════════════════════════════════════════════════════ */
-function loadHeroPhoto() {
-  const img = document.getElementById('heroPhoto');
-  const ph  = document.getElementById('heroPh');
-  if (!img || !ph) return;
-  const showPh = () => { if(img) img.style.display='none'; if(ph) ph.style.display='flex'; };
-  const showImg = () => { if(img) img.style.display='block'; if(ph) ph.style.display='none'; };
-  img.addEventListener('error', showPh);
-  img.addEventListener('load', showImg);
-  if (img.complete && img.naturalWidth === 0) showPh();
-}
-
-/* ═══════════════════════════════════════════════════════════════
    NAV / SCROLL
 ═══════════════════════════════════════════════════════════════ */
 const nav = document.getElementById('nav');
@@ -933,7 +1033,6 @@ renderProjects();
 renderExperience();
 renderEducation();
 renderSkills();
-loadHeroPhoto();
 
 // Wire up carousels after DOM is rendered
 new Carousel('projWrap','projTrack');
