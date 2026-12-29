@@ -258,6 +258,7 @@ nav.scrolled{background:rgba(245,241,232,0.96);backdrop-filter:blur(14px);-webki
 .modal-close{position:sticky;top:1rem;float:right;margin:1rem 1rem 0 0;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.15s,border-color 0.15s;color:var(--ink-2)}
 .modal-close:hover{background:var(--bg);border-color:var(--blue);color:var(--blue)}
 .modal-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--bg)}
+.modal-demo{aspect-ratio:45/28}
 .modal-img-ph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#e8f0ff,#f0ede8);display:flex;align-items:center;justify-content:center}
 .modal-img-ph svg{width:48px;height:48px;opacity:0.2}
 .modal-body{padding:clamp(1.25rem,3vw,2.5rem)}
@@ -679,17 +680,20 @@ const PROJECTS = [
     cardTags:['SQL','Power BI','A/B Testing','Excel'],
   },
   {
-    num:'02', kpiVal:'Soon', kpiLab:'in progress', soon:true,
-    title:'Automation Builds',
-    sub:'Python workflows · demos and code coming soon',
-    img:'images/proj-automation.png',
-    desc:'I am building a set of small automation projects that take a manual data task and make it run by itself. Each one will get a short demo, the code on GitHub, and a line on the time it saves. This card will be replaced as each build goes live.',
+    num:'02', kpiVal:'1 command', kpiLab:'3 files to 1 report',
+    title:'Monday Sales Report, Automated',
+    sub:'Reporting automation · Python, pandas & SQL',
+    img:'images/proj-monday-report.png',
+    demo:'images/proj-monday-report-demo.gif',
+    desc:'Three sales files land every Monday. Someone opens each one, takes out the duplicates, pastes them together, builds the charts and writes the email. This project does that job with one command. It also reads the source files a second time in a different way, and if the rows or the totals don\'t match, it stops and no report is made. It runs on public data: real orders from a UK online gift retailer, split into weekly files to recreate the manual job.',
     points:[
-      'Each build will start from a real manual process and end with a workflow someone else can run.',
-      'Every output is checked against the source data before it is published.',
+      'One command cleans and merges the UK, Europe and rest-of-world files, then builds an Excel workbook and a draft email with charts.',
+      'Every removed row is kept in the workbook with its reason. In the example week, 19,950 rows came in, 19,429 were used and 521 were set aside.',
+      'Run on 13 weeks of orders (198,374 rows), and every week matched its source files. 13 automated tests cover the cleaning rules, missing files, repeat runs and the check itself.',
+      'Each week is saved to a SQLite database, and SQL compares it with the week before, so the email opens with what changed.',
     ],
-    tags:['Python','pandas','SQL','Power BI','Power Automate','AI-assisted development'],
-    cardTags:['Python','pandas','Automation'],
+    tags:['Python','pandas','SQL','SQLite','Excel','Matplotlib','pytest'],
+    cardTags:['Python','pandas','SQL','Excel'],
   },
   {
     num:'03', kpiVal:'3', kpiLab:'models, self-serve',
@@ -855,7 +859,7 @@ function renderProjects() {
     <div class="proj-card" onclick="openModal(${JSON.stringify(p).replace(/"/g,'&quot;')})">
       <div class="proj-card-img-wrap">
         <img class="proj-card-img" src="${p.img}" alt="${p.title}"
-          onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="proj-card-img-ph" style="display:none">${PH_SVG}</div>
       </div>
       <div class="proj-card-body">
@@ -870,7 +874,7 @@ function renderProjects() {
         <div class="proj-card-sub">${p.sub}</div>
         <div class="proj-card-tags">${p.cardTags.map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>
         <div class="proj-card-footer">
-          <div class="proj-code-badge"${p.soon ? ' style="visibility:hidden"' : ''}>
+          <div class="proj-code-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></svg>
             Code on request
           </div>
@@ -921,11 +925,12 @@ function renderSkills() {
 const modal = document.getElementById('projModal');
 
 function openModal(p) {
-  // Image or placeholder
+  // Demo (unless the visitor prefers less motion), image or placeholder
+  const showDemo = p.demo && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgWrap = document.getElementById('modalImgWrap');
   imgWrap.innerHTML = `
-    <img class="modal-img" src="${p.img}" alt="${p.title}"
-      onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+    <img class="modal-img${showDemo ? ' modal-demo' : ''}" src="${showDemo ? p.demo : p.img}" alt="${p.title}"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="modal-img-ph" style="display:none">${PH_SVG}</div>`;
 
   document.getElementById('modalNum').textContent = p.num;
@@ -944,7 +949,6 @@ function openModal(p) {
   // Pre-filled mailto for code access request
   const subject = encodeURIComponent(`Code Access Request — ${p.title}`);
   const body = encodeURIComponent(`Hi Sri Krishna,\n\nI came across your portfolio and I'm interested in reviewing the code for "${p.title}".\n\nCould you please share access?\n\nThanks`);
-  document.getElementById('modalRequest').style.display = p.soon ? 'none' : '';
   document.getElementById('modalRequest').href = `mailto:srikrishnakalyan5@gmail.com?subject=${subject}&body=${body}`;
 
   document.getElementById('modalBox').scrollTop = 0;
